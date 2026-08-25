@@ -1,0 +1,76 @@
+---
+const faqs = [
+  {
+    q: '¿De verdad no pago nada hasta verla?',
+    a: 'Nada. Te la construyo entera y te paso el enlace. Si te gusta, hablamos de precio y la publico. Si no, se queda en el cajón.',
+  },
+  {
+    q: 'No tengo fotos ni textos. ¿Es un problema?',
+    a: 'No. Los textos los escribo yo con lo que me cuentes. Para las fotos, o hacemos unas con el móvil o usamos imágenes de banco mientras tanto.',
+  },
+  {
+    q: '¿Voy a salir en Google?',
+    a: 'La web sale indexada y la ficha de Google Business queda enlazada y bien rellenada. Aparecer el primero en búsquedas competidas es otro trabajo, y te diré si merece la pena en tu caso.',
+  },
+  {
+    q: '¿La web es mía?',
+    a: 'Tuya. Dominio, contenido y accesos a tu nombre. Si un día quieres llevártela a otro sitio, te la llevas.',
+  },
+];
+---
+
+<section class="faq">
+  <div class="wrap-narrow">
+    <h2>Lo que me suelen preguntar</h2>
+    <div class="list">
+      {faqs.map((item) => (
+        <div class="entry">
+          <h3>{item.q}</h3>
+          <p>{item.a}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    padding: 0 28px 110px;
+  }
+  .wrap-narrow {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  h2 {
+    margin: 0 0 40px;
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    font-weight: 900;
+    color: #fff;
+  }
+  .list {
+    display: grid;
+    gap: 0;
+  }
+  .entry {
+    padding: 26px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.11);
+  }
+  .entry:last-child {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+  }
+  .entry h3 {
+    margin: 0 0 10px;
+    font-size: 19px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.015em;
+  }
+  .entry p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.62;
+    color: #93a2bc;
+  }
+</style>

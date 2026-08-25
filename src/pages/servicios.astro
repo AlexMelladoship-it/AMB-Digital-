@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HeroServicios from '../components/servicios/HeroServicios.astro';
+import ServicioLanding from '../components/servicios/ServicioLanding.astro';
+import ServicioWebCompleta from '../components/servicios/ServicioWebCompleta.astro';
+import ServicioGoogle from '../components/servicios/ServicioGoogle.astro';
+import ServicioMantenimiento from '../components/servicios/ServicioMantenimiento.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+---
+
+<Layout
+  title="Servicios — AMB Digital"
+  description="Landing page, web completa, presencia en Google y mantenimiento. Webs pensadas para convertir visitas en clientes que te escriben."
+  path="/servicios"
+>
+  <main>
+    <HeroServicios />
+    <ServicioLanding />
+    <ServicioWebCompleta />
+    <ServicioGoogle />
+    <ServicioMantenimiento />
+  </main>
+  <CtaFinal />
+</Layout>

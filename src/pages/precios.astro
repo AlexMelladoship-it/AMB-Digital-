@@ -1,0 +1,303 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import { WHATSAPP_LINK } from '../lib/site';
+
+const plans = [
+  {
+    label: 'Landing page',
+    price: '99 €',
+    period: 'pago único',
+    text: 'Para quien necesita existir en internet ya, sin complicarse.',
+    button: 'Lo quiero',
+    featured: false,
+    items: [
+      'Una página completa',
+      'Diseño a medida, no plantilla',
+      'Textos redactados por mí',
+      'WhatsApp, llamada y formulario',
+      'Ficha de Google enlazada',
+      'Dos rondas de cambios',
+    ],
+  },
+  {
+    label: 'Web completa',
+    price: '399 €',
+    period: 'pago único',
+    text: 'Para negocios con varios servicios y trabajos que enseñar.',
+    button: 'Lo quiero',
+    featured: true,
+    items: [
+      'Todo lo de la landing, y además:',
+      'Hasta 5 páginas',
+      'Una página por servicio',
+      'Galería de trabajos y reseñas',
+      'Correo profesional con tu dominio',
+      'Cambios ilimitados el primer mes',
+    ],
+  },
+  {
+    label: 'Mantenimiento',
+    price: '25 €',
+    period: 'al mes',
+    text: 'Opcional. Para olvidarte de que la web existe hasta que la necesites.',
+    button: 'Añadirlo',
+    featured: false,
+    items: [
+      'Hosting y dominio incluidos',
+      'Copias de seguridad semanales',
+      'Cambios de textos y fotos',
+      'Sin permanencia: te bajas cuando quieras',
+    ],
+  },
+];
+
+const aclaraciones = [
+  {
+    q: '¿Cuándo se paga?',
+    a: 'Cuando has visto la web terminada y me dices que adelante. Ni un euro antes.',
+  },
+  {
+    q: '¿El precio incluye IVA?',
+    a: 'Los precios son sin IVA. Factura siempre, como debe ser.',
+  },
+  {
+    q: '¿Y si necesito algo especial?',
+    a: 'Reservas online, tienda, varios idiomas. Lo miramos y te paso presupuesto cerrado antes de tocar nada.',
+  },
+];
+---
+
+<Layout
+  title="Precios — AMB Digital"
+  description="Landing page 99 €, web completa 399 €, mantenimiento opcional 25 €/mes. Pago único, sin cuotas escondidas, y no se paga hasta ver la web terminada."
+  path="/precios"
+>
+  <main>
+    <section class="hero-precios">
+      <div class="wrap">
+        <div class="eyebrow" style="color:#7FA6F2">Precios</div>
+        <h1>El precio te lo digo antes de empezar.</h1>
+        <p class="lead">Pago único, sin cuotas escondidas. Y no lo pagas hasta que hayas visto tu web terminada.</p>
+      </div>
+    </section>
+
+    <section class="planes">
+      <div class="wrap grid">
+        {plans.map((plan) => (
+          <div class={plan.featured ? 'card card-featured' : 'card'}>
+            {plan.featured && <div class="badge">La más pedida</div>}
+            <h2 class="label">{plan.label}</h2>
+            <div class="price-row">
+              <span class="price">{plan.price}</span>
+              <span class="period">{plan.period}</span>
+            </div>
+            <p class="desc">{plan.text}</p>
+            <a
+              href={WHATSAPP_LINK}
+              target="_blank"
+              rel="noopener"
+              class={plan.featured ? 'btn btn-primary' : 'btn btn-secondary'}
+            >
+              {plan.button}
+            </a>
+            <ul class={plan.featured ? 'list list-featured' : 'list'}>
+              {plan.items.map((item) => (
+                <li>
+                  <span class="check-item">✓</span>{item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="aclaraciones">
+      <div class="wrap box">
+        {aclaraciones.map((item) => (
+          <div>
+            <h3>{item.q}</h3>
+            <p>{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+  <CtaFinal />
+</Layout>
+
+<style>
+  .hero-precios {
+    padding: 86px 28px 56px;
+  }
+  h1 {
+    margin: 18px 0 0;
+    font-size: clamp(38px, 6vw, 72px);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    font-weight: 900;
+    color: #fff;
+    max-width: 14ch;
+    text-wrap: balance;
+  }
+  .lead {
+    margin: 26px 0 0;
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--text-body);
+    max-width: 52ch;
+    text-wrap: pretty;
+  }
+
+  .planes {
+    padding: 20px 28px 80px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 22px;
+    align-items: start;
+  }
+  .card {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 22px;
+    padding: clamp(30px, 3.4vw, 42px);
+    background: var(--panel);
+  }
+  .card-featured {
+    position: relative;
+    border-color: var(--blue);
+    background: linear-gradient(155deg, rgba(77, 127, 232, 0.2), var(--panel) 58%);
+    box-shadow: 0 30px 70px -40px rgba(77, 127, 232, 0.9);
+  }
+  .badge {
+    position: absolute;
+    top: -12px;
+    left: clamp(30px, 3.4vw, 42px);
+    padding: 5px 13px;
+    border-radius: 100px;
+    background: var(--blue);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  .label {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue-soft);
+  }
+  .price-row {
+    margin: 20px 0 0;
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+  }
+  .price {
+    font-size: 62px;
+    font-weight: 900;
+    letter-spacing: -0.045em;
+    color: #fff;
+    line-height: 1;
+  }
+  .period {
+    font-size: 15px;
+    color: var(--text-dim);
+  }
+  .desc {
+    margin: 16px 0 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #93a2bc;
+  }
+  .card-featured .desc {
+    color: #a9bad6;
+  }
+  .btn {
+    margin-top: 28px;
+    display: block;
+    text-align: center;
+    padding: 15px;
+    border-radius: 11px;
+    font-size: 15.5px;
+    font-weight: 700;
+    transition: background 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+  }
+  .btn-secondary {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e4ebf7;
+  }
+  .btn-secondary:hover {
+    border-color: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+  }
+  .btn-primary {
+    background: var(--blue);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--blue-hover);
+    color: #fff;
+  }
+  .list {
+    margin: 30px 0 0;
+    padding: 26px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    list-style: none;
+    display: grid;
+    gap: 13px;
+  }
+  .list li {
+    display: flex;
+    gap: 11px;
+    font-size: 15.5px;
+    line-height: 1.45;
+    color: var(--text-list);
+  }
+  .list .check-item {
+    color: var(--blue);
+    font-weight: 900;
+  }
+  .list-featured {
+    border-top-color: rgba(255, 255, 255, 0.14);
+  }
+  .list-featured li {
+    color: #dce5f5;
+  }
+  .list-featured .check-item {
+    color: var(--blue-soft);
+  }
+
+  .aclaraciones {
+    padding: 0 28px 110px;
+  }
+  .box {
+    max-width: 1180px;
+    margin: 0 auto;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: clamp(30px, 4vw, 52px);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 34px;
+  }
+  .box h3 {
+    margin: 0 0 10px;
+    font-size: 19px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+  .box p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: #93a2bc;
+  }
+</style>

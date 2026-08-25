@@ -1,0 +1,140 @@
+---
+const rows = [
+  { label: 'Hosting y dominio', value: 'Al día' },
+  { label: 'Copia de seguridad', value: 'Semanal' },
+  { label: 'Certificado de seguridad', value: 'Activo' },
+];
+---
+
+<section class="servicio">
+  <div class="wrap box">
+    <div>
+      <div class="head-row">
+        <span class="numeral">04</span>
+        <span class="divider"></span>
+        <span class="price-pill">25 €/mes</span>
+      </div>
+      <h2>Mantenimiento</h2>
+      <p class="text">
+        Opcional y sin permanencia. Me encargo de que la web siga en pie y de los cambios que vayan surgiendo, para que no tengas que tocar nada tú.
+      </p>
+    </div>
+    <div class="status-panel">
+      {rows.map((row) => (
+        <div class="status-row">
+          <span class="status-dot"></span>
+          <span class="status-label">{row.label}</span>
+          <span class="status-value">{row.value}</span>
+        </div>
+      ))}
+      <div class="status-row status-row-accent">
+        <span class="status-dot status-dot-accent"></span>
+        <span class="status-label status-label-accent">Cambios de textos y fotos</span>
+        <span class="status-value status-value-accent">Cuando pidas</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .servicio {
+    padding: 0 28px 110px;
+  }
+  .box {
+    max-width: 1180px;
+    margin: 0 auto;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 22px;
+    padding: clamp(30px, 4vw, 52px);
+    background: linear-gradient(140deg, rgba(77, 127, 232, 0.13), rgba(10, 15, 30, 0) 58%);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: clamp(32px, 4vw, 56px);
+    align-items: center;
+  }
+  .head-row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  }
+  .numeral {
+    font-family: 'Instrument Serif', serif;
+    font-size: 34px;
+    line-height: 1;
+    color: var(--blue);
+  }
+  .divider {
+    height: 1px;
+    flex: 1;
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .price-pill {
+    padding: 6px 13px;
+    border-radius: 100px;
+    background: rgba(77, 127, 232, 0.16);
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--blue-pale);
+  }
+  h2 {
+    margin: 22px 0 0;
+    font-size: clamp(28px, 3.4vw, 40px);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    font-weight: 900;
+    color: #fff;
+  }
+  .text {
+    margin: 16px 0 0;
+    font-size: 16.5px;
+    line-height: 1.62;
+    color: var(--text-body);
+    max-width: 44ch;
+    text-wrap: pretty;
+  }
+  .status-panel {
+    display: grid;
+    gap: 9px;
+  }
+  .status-row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px 18px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+  }
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 4px rgba(63, 207, 142, 0.16);
+  }
+  .status-label {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 600;
+    color: #e4ebf7;
+  }
+  .status-value {
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+  .status-row-accent {
+    background: rgba(77, 127, 232, 0.12);
+    border-color: rgba(77, 127, 232, 0.34);
+  }
+  .status-dot-accent {
+    background: var(--blue-soft);
+    box-shadow: 0 0 0 4px rgba(143, 178, 245, 0.18);
+  }
+  .status-label-accent {
+    color: #fff;
+  }
+  .status-value-accent {
+    color: var(--blue-pale);
+  }
+</style>

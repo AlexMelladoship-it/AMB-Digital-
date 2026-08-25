@@ -1,0 +1,68 @@
+---
+const year = 2026;
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img src="/images/icono.png" alt="AMB Digital" width="36" height="36" class="footer-icon" />
+      <span class="footer-brand-text">AMB<span class="footer-brand-accent"> Digital</span></span>
+    </div>
+    <div class="footer-links">
+      <a href="/servicios">Servicios</a>
+      <a href="/precios">Precios</a>
+      <a href="/contacto">Contacto</a>
+      <a href="/aviso-legal">Aviso legal</a>
+      <a href="/privacidad">Privacidad</a>
+    </div>
+    <div class="footer-copy">© {year} AMB Digital</div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    padding: 44px 28px 56px;
+  }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .footer-icon {
+    border-radius: 9px;
+  }
+  .footer-brand-text {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  .footer-brand-accent {
+    color: #7fa6f2;
+    font-weight: 500;
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+  }
+  .footer-links a {
+    font-size: 14.5px;
+    color: var(--text-muted);
+  }
+  .footer-links a:hover {
+    color: #fff;
+  }
+  .footer-copy {
+    font-size: 13.5px;
+    color: var(--text-faint);
+  }
+</style>

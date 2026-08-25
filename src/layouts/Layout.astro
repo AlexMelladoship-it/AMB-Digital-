@@ -1,0 +1,93 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+import { SITE_URL, SITE_NAME } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Ruta relativa, ej. "/servicios" */
+  path?: string;
+  /** Incluir el bloque JSON-LD de ProfessionalService (solo se necesita una vez, va en Inicio) */
+  includeLocalBusinessSchema?: boolean;
+}
+
+const { title, description, path = Astro.url.pathname, includeLocalBusinessSchema = false } = Astro.props;
+const canonicalUrl = new URL(path, SITE_URL).toString();
+const ogImage = new URL('/images/og-cover.png', SITE_URL).toString();
+
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: SITE_NAME,
+  url: SITE_URL,
+  image: ogImage,
+  telephone: '+34689948364',
+  email: 'ambdigitalcat@gmail.com',
+  areaServed: 'ES',
+  address: {
+    '@type': 'PostalAddress',
+    addressCountry: 'ES',
+    addressRegion: 'Cataluña',
+  },
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '09:00',
+    closes: '19:00',
+  },
+  sameAs: ['https://instagram.com/ambdigital_cat'],
+  priceRange: '€€',
+};
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="es_ES" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" type="image/png" href="/images/icono.png" />
+    <link rel="apple-touch-icon" href="/images/icono.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+
+    {includeLocalBusinessSchema && (
+      <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+    )}
+  </head>
+  <body>
+    <div class="page">
+      <Header />
+      <slot />
+      <Footer />
+    </div>
+  </body>
+</html>
+
+<style is:global>
+  .page {
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+</style>

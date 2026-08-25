@@ -1,0 +1,83 @@
+---
+import Layout from '../layouts/Layout.astro';
+import LegalContent from '../components/LegalContent.astro';
+import { EMAIL } from '../lib/site';
+---
+
+<Layout
+  title="Aviso legal — AMB Digital"
+  description="Información legal de AMB Digital según la LSSI-CE: identificación del titular, condiciones de uso y propiedad intelectual."
+  path="/aviso-legal"
+>
+  <main>
+    <LegalContent title="Aviso legal" updated="25 de agosto de 2026">
+      <div>
+        <h2>1. Datos identificativos</h2>
+        <p>
+          En cumplimiento del deber de información recogido en el artículo 10 de la Ley 34/2002, de 11 de julio, de
+          Servicios de la Sociedad de la Información y Comercio Electrónico (LSSI-CE), se informa de los siguientes
+          datos: este sitio web, <strong>ambdigital.es</strong>, es titularidad de:
+        </p>
+        <ul>
+          <li><strong>Titular:</strong> Alex Mellado Berloso</li>
+          <li><strong>NIF:</strong> 47133914Z</li>
+          <li><strong>Domicilio:</strong> [Dirección completa a efectos de notificaciones]</li>
+          <li>
+            <strong>Correo electrónico:</strong> <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          </li>
+        </ul>
+        <p>
+          <em
+            >Nota para el titular: falta el domicilio a efectos de notificaciones. Es obligatorio por ley y debe
+            completarse con la dirección real antes de publicar la web.</em
+          >
+        </p>
+      </div>
+
+      <div>
+        <h2>2. Objeto</h2>
+        <p>
+          AMB Digital ofrece servicios de diseño y desarrollo de páginas web para pequeñas y medianas empresas y
+          autónomos. El acceso y uso de este sitio web atribuye la condición de usuario e implica la aceptación de las
+          condiciones recogidas en este aviso legal.
+        </p>
+      </div>
+
+      <div>
+        <h2>3. Condiciones de uso</h2>
+        <p>
+          El usuario se compromete a hacer un uso adecuado de los contenidos y servicios que AMB Digital ofrece a
+          través de su sitio web, y a no emplearlos para incurrir en actividades ilícitas o contrarias a la buena fe y
+          al ordenamiento legal, o que de cualquier forma puedan dañar, inutilizar o deteriorar el sitio web.
+        </p>
+      </div>
+
+      <div>
+        <h2>4. Propiedad intelectual e industrial</h2>
+        <p>
+          Todos los contenidos del sitio web (textos, imágenes, diseño gráfico, código fuente y demás elementos)
+          son propiedad de AMB Digital o de terceros que han autorizado su uso, y están protegidos por la normativa
+          de propiedad intelectual e industrial. Queda prohibida su reproducción, distribución o transformación sin
+          autorización expresa.
+        </p>
+      </div>
+
+      <div>
+        <h2>5. Enlaces a terceros</h2>
+        <p>
+          Este sitio web puede contener enlaces a sitios de terceros (como WhatsApp o Instagram). AMB Digital no se
+          responsabiliza del contenido o las políticas de privacidad de dichos sitios.
+        </p>
+      </div>
+
+      <div>
+        <h2>6. Legislación aplicable</h2>
+        <p>
+          Las presentes condiciones se rigen por la legislación española. Para cualquier controversia derivada del
+          uso de este sitio web, las partes se someten a los juzgados y tribunales del domicilio del titular, salvo
+          que la normativa de consumidores establezca otro fuero.
+        </p>
+      </div>
+    </LegalContent>
+  </main>
+</Layout>

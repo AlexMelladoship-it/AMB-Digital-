@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+import LegalContent from '../components/LegalContent.astro';
+import { EMAIL } from '../lib/site';
+---
+
+<Layout
+  title="Política de cookies — AMB Digital"
+  description="Qué cookies utiliza ambdigital.es y cómo puedes configurarlas o desactivarlas."
+  path="/cookies"
+>
+  <main>
+    <LegalContent title="Política de cookies" updated="25 de agosto de 2026">
+      <div>
+        <h2>1. ¿Qué son las cookies?</h2>
+        <p>
+          Las cookies son pequeños archivos que se almacenan en tu navegador al visitar una web. Se usan para
+          recordar información sobre tu visita, como el idioma preferido o, en el caso de webs con analítica, para
+          entender cómo se usa el sitio.
+        </p>
+      </div>
+
+      <div>
+        <h2>2. Cookies que utiliza este sitio</h2>
+        <p>
+          Actualmente, ambdigital.es <strong>no instala cookies de analítica ni de publicidad</strong>. El sitio
+          funciona con el mínimo de cookies técnicas necesarias para su funcionamiento, exentas del deber de
+          información según la normativa vigente.
+        </p>
+        <p>
+          <em
+            >Nota para el titular: si en el futuro se instala Google Analytics u otra herramienta de medición, esta
+            página debe actualizarse detallando el nombre, la finalidad y la duración de cada cookie, y debe añadirse
+            un banner de consentimiento previo a su instalación.</em
+          >
+        </p>
+      </div>
+
+      <div>
+        <h2>3. Cómo desactivar las cookies</h2>
+        <p>
+          Puedes permitir, bloquear o eliminar las cookies instaladas en tu equipo mediante la configuración de las
+          opciones del navegador. Ten en cuenta que si desactivas las cookies técnicas es posible que algunas
+          funciones del sitio no funcionen correctamente.
+        </p>
+      </div>
+
+      <div>
+        <h2>4. Más información</h2>
+        <p>
+          Si tienes cualquier duda sobre esta política de cookies, puedes escribirnos a
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+        </p>
+      </div>
+    </LegalContent>
+  </main>
+</Layout>

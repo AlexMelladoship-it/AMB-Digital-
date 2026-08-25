@@ -1,0 +1,221 @@
+---
+import WhatsAppIcon from '../icons/WhatsAppIcon.astro';
+
+const items = [
+  'Presentación, servicios, zona de trabajo y contacto',
+  'Botón de WhatsApp y llamada siempre visible',
+  'Formulario que te llega al correo',
+  'Entrega en 7 días',
+];
+---
+
+<section class="servicio">
+  <div class="wrap grid">
+    <div>
+      <div class="head-row">
+        <span class="numeral">01</span>
+        <span class="divider"></span>
+        <span class="price-pill">Desde 99 €</span>
+      </div>
+      <h2>Landing page</h2>
+      <p class="text">
+        Una única página, larga, pensada para leerse del tirón en el móvil. Es lo que necesitan la mayoría de autónomos: presentarse, dejar claro a qué se dedican y poner el teléfono a un toque.
+      </p>
+      <div class="list">
+        {items.map((item) => (
+          <div class="list-item">
+            <span class="check">✓</span>{item}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="mock-wrap">
+      <div class="phone">
+        <div class="screen">
+          <div class="notch-row"><span class="notch"></span></div>
+          <div class="phone-content">
+            <div class="phone-logo-row">
+              <span class="phone-logo"></span>
+              <span class="bar" style="width:54px;background:rgba(255,255,255,.34)"></span>
+            </div>
+            <div class="bar white" style="width:88%;height:11px;margin-top:26px"></div>
+            <div class="bar white" style="width:62%;height:11px;margin-top:8px"></div>
+            <div class="phone-lines">
+              <div class="bar" style="width:94%;background:rgba(255,255,255,.20)"></div>
+              <div class="bar" style="width:80%;background:rgba(255,255,255,.20)"></div>
+            </div>
+            <div class="phone-wa-button">
+              <WhatsAppIcon size={13} color="#fff" />
+              <span class="bar" style="width:82px;background:rgba(255,255,255,.85)"></span>
+            </div>
+            <div class="phone-cards">
+              <div class="phone-card"></div>
+              <div class="phone-card"></div>
+            </div>
+            <div class="phone-block"></div>
+          </div>
+          <div class="phone-nav">
+            <span class="bar" style="width:34px;background:rgba(255,255,255,.16)"></span>
+            <span class="bar" style="width:34px;background:rgba(255,255,255,.16)"></span>
+            <span class="bar" style="width:34px;background:rgba(255,255,255,.16)"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .servicio {
+    padding: 52px 28px 96px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: clamp(36px, 5vw, 72px);
+    align-items: center;
+  }
+  .head-row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  }
+  .numeral {
+    font-family: 'Instrument Serif', serif;
+    font-size: 34px;
+    line-height: 1;
+    color: var(--blue);
+  }
+  .divider {
+    height: 1px;
+    flex: 1;
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .price-pill {
+    padding: 6px 13px;
+    border-radius: 100px;
+    background: rgba(77, 127, 232, 0.16);
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--blue-pale);
+  }
+  h2 {
+    margin: 24px 0 0;
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.03;
+    letter-spacing: -0.035em;
+    font-weight: 900;
+    color: #fff;
+  }
+  .text {
+    margin: 18px 0 0;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--text-body);
+    max-width: 46ch;
+    text-wrap: pretty;
+  }
+  .list {
+    margin-top: 30px;
+    display: grid;
+    gap: 11px;
+  }
+  .list-item {
+    display: flex;
+    gap: 11px;
+    font-size: 15.5px;
+    line-height: 1.45;
+    color: var(--text-list);
+  }
+  .mock-wrap {
+    display: flex;
+    justify-content: center;
+  }
+  .phone {
+    width: 268px;
+    flex-shrink: 0;
+    border: 9px solid #1a2338;
+    border-radius: 38px;
+    background: var(--ink);
+    box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.07);
+  }
+  .screen {
+    position: relative;
+    border-radius: 29px;
+    overflow: hidden;
+    background: var(--panel);
+  }
+  .notch-row {
+    display: flex;
+    justify-content: center;
+    padding: 9px 0 4px;
+  }
+  .notch {
+    width: 64px;
+    height: 5px;
+    border-radius: 100px;
+    background: #232e48;
+  }
+  .phone-content {
+    padding: 14px 16px 0;
+  }
+  .phone-logo-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .phone-logo {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    background: var(--blue);
+  }
+  .bar {
+    height: 6px;
+    border-radius: 3px;
+    display: block;
+  }
+  .bar.white {
+    background: #fff;
+  }
+  .phone-lines {
+    margin-top: 16px;
+    display: grid;
+    gap: 6px;
+  }
+  .phone-wa-button {
+    margin-top: 20px;
+    padding: 11px 12px;
+    border-radius: 9px;
+    background: var(--blue);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .phone-cards {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .phone-card {
+    height: 52px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .phone-block {
+    margin-top: 14px;
+    height: 70px;
+    border-radius: 9px;
+    background: linear-gradient(160deg, rgba(77, 127, 232, 0.28), rgba(255, 255, 255, 0.03));
+  }
+  .phone-nav {
+    margin-top: 18px;
+    padding: 12px 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    display: flex;
+    gap: 14px;
+  }
+</style>

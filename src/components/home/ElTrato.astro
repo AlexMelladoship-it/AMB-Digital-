@@ -1,0 +1,365 @@
+---
+---
+
+<section class="el-trato">
+  <div class="wrap">
+    <div class="header-row">
+      <div>
+        <div class="eyebrow" style="color:#4D7FE8">El trato</div>
+        <h2>Tú no arriesgas nada. El riesgo lo pongo yo.</h2>
+      </div>
+      <p class="intro">
+        La mayoría de autónomos no tiene web porque no sabe lo que va a recibir. Así que te lo enseño antes de cobrarte.
+      </p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-head">
+          <span class="numeral">01</span>
+          <h3>Hablamos 15 minutos</h3>
+        </div>
+        <p class="card-text">
+          Me cuentas a qué te dedicas, a quién quieres llegar y qué te gustaría que hiciera tu web. Por WhatsApp o llamada, lo que prefieras.
+        </p>
+        <div class="mock mock-chat">
+          <div class="bubbles">
+            <div class="bubble in">Hola, soy fontanero en Getafe y no tengo web.</div>
+            <div class="bubble out">Perfecto. ¿Trabajas solo urgencias o también reformas?</div>
+            <div class="bubble in typing">
+              <span class="dot" style="background:#A9B4C6"></span>
+              <span class="dot" style="background:#C4CCD8"></span>
+              <span class="dot" style="background:#DDE2EA"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="numeral">02</span>
+          <h3>Te la construyo</h3>
+        </div>
+        <p class="card-text">
+          En 7 a 10 días tienes tu web terminada, con tus textos, tus fotos y tu teléfono. No una plantilla genérica: la tuya, funcionando de verdad.
+        </p>
+        <div class="mock mock-browser">
+          <div class="browser">
+            <div class="browser-bar">
+              <span class="dot" style="background:#C9CEDA"></span>
+              <span class="dot" style="background:#D8DCE5"></span>
+              <span class="dot" style="background:#D8DCE5"></span>
+              <span class="address"></span>
+            </div>
+            <div class="browser-body">
+              <div class="bar dark" style="width:64%"></div>
+              <div class="bar dark" style="width:42%;margin-top:7px"></div>
+              <div class="lines">
+                <div class="bar light" style="width:92%"></div>
+                <div class="bar light" style="width:84%"></div>
+                <div class="bar light" style="width:56%"></div>
+              </div>
+              <div class="buttons">
+                <span class="btn-blue"></span>
+                <span class="btn-gray"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-dark">
+        <div class="card-head">
+          <span class="numeral numeral-dark">03</span>
+          <h3 class="title-light">Decides tú</h3>
+        </div>
+        <p class="card-text text-dark">
+          Si te convence, cerramos y la publico a tu nombre. Si no, la borro y aquí no ha pasado nada. Ni facturas ni compromisos.
+        </p>
+        <div class="mock mock-decision">
+          <div class="decisions">
+            <div class="decision accept">
+              <span class="icon-circle accept-circle">✓</span>
+              <div>
+                <div class="decision-title">Me gusta, adelante</div>
+                <div class="decision-sub">La publico a tu nombre</div>
+              </div>
+            </div>
+            <div class="decision reject">
+              <span class="icon-circle reject-circle">×</span>
+              <div>
+                <div class="decision-title decision-title-muted">No, gracias</div>
+                <div class="decision-sub">0 € y sin explicaciones</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .el-trato {
+    padding: 96px 28px;
+    background: var(--paper);
+    color: var(--text-on-paper);
+  }
+  .header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 56px;
+  }
+  h2 {
+    margin: 14px 0 0;
+    font-size: clamp(34px, 5vw, 58px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-weight: 900;
+    max-width: 18ch;
+    text-wrap: balance;
+  }
+  .intro {
+    margin: 0;
+    max-width: 34ch;
+    font-size: 16.5px;
+    line-height: 1.6;
+    color: var(--text-body-paper);
+    text-wrap: pretty;
+  }
+  .cards {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 22px;
+  }
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid var(--border-paper);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .card-dark {
+    background: var(--panel-dark);
+    border-color: var(--panel-dark);
+  }
+  .card-head {
+    padding: 30px 30px 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .numeral {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: rgba(77, 127, 232, 0.12);
+    font-family: 'Instrument Serif', serif;
+    font-size: 23px;
+    line-height: 1;
+    color: var(--blue);
+  }
+  .numeral-dark {
+    background: rgba(143, 178, 245, 0.16);
+    color: var(--blue-soft);
+  }
+  .card-head h3 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--text-on-paper);
+  }
+  .title-light {
+    color: #fff;
+  }
+  .card-text {
+    margin: 16px 30px 26px;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--text-muted-paper);
+    text-wrap: pretty;
+  }
+  .text-dark {
+    color: #a6b4cd;
+  }
+  .mock {
+    margin-top: auto;
+    padding: 26px 24px 28px;
+    border-top: 1px dashed rgba(16, 24, 43, 0.14);
+    background: var(--paper-alt);
+    min-height: 186px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .card-dark .mock {
+    border-top: 1px dashed rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  /* chat mock */
+  .bubbles {
+    display: grid;
+    gap: 10px;
+  }
+  .bubble {
+    max-width: 82%;
+    padding: 11px 14px;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  .bubble.in {
+    align-self: flex-start;
+    border-radius: 14px 14px 14px 4px;
+    background: #fff;
+    border: 1px solid var(--border-paper);
+    color: #3b4557;
+  }
+  .bubble.out {
+    align-self: flex-end;
+    border-radius: 14px 14px 4px 14px;
+    background: var(--blue);
+    color: #fff;
+  }
+  .bubble.typing {
+    display: flex;
+    gap: 4px;
+    padding: 12px 14px;
+    border-radius: 14px 14px 14px 4px;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  /* browser mock */
+  .browser {
+    border: 1px solid rgba(16, 24, 43, 0.12);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 12px 30px -18px rgba(16, 24, 43, 0.5);
+  }
+  .browser-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 11px;
+    background: #efece6;
+    border-bottom: 1px solid rgba(16, 24, 43, 0.08);
+  }
+  .browser-bar .dot {
+    width: 8px;
+    height: 8px;
+  }
+  .address {
+    margin-left: 8px;
+    flex: 1;
+    height: 14px;
+    border-radius: 100px;
+    background: #fff;
+    border: 1px solid rgba(16, 24, 43, 0.08);
+  }
+  .browser-body {
+    padding: 14px 14px 18px;
+  }
+  .bar {
+    border-radius: 3px;
+  }
+  .bar.dark {
+    height: 9px;
+    background: var(--panel-dark);
+  }
+  .bar.light {
+    height: 6px;
+    background: rgba(16, 24, 43, 0.14);
+  }
+  .lines {
+    margin-top: 14px;
+    display: grid;
+    gap: 6px;
+  }
+  .buttons {
+    margin-top: 16px;
+    display: flex;
+    gap: 7px;
+  }
+  .btn-blue {
+    height: 20px;
+    width: 74px;
+    border-radius: 5px;
+    background: var(--blue);
+  }
+  .btn-gray {
+    height: 20px;
+    width: 52px;
+    border-radius: 5px;
+    background: rgba(16, 24, 43, 0.1);
+  }
+
+  /* decision mock */
+  .decisions {
+    display: grid;
+    gap: 12px;
+  }
+  .decision {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 16px;
+    border-radius: 13px;
+  }
+  .decision.accept {
+    background: var(--blue);
+  }
+  .decision.reject {
+    border: 1px dashed rgba(255, 255, 255, 0.24);
+  }
+  .icon-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 900;
+  }
+  .accept-circle {
+    background: rgba(255, 255, 255, 0.22);
+    color: #fff;
+  }
+  .reject-circle {
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    color: var(--text-muted);
+  }
+  .decision-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .decision-title-muted {
+    color: #dce5f5;
+  }
+  .decision-sub {
+    margin-top: 2px;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .reject .decision-sub {
+    color: var(--text-muted);
+  }
+</style>

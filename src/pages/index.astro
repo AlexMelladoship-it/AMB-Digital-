@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/home/Hero.astro';
+import ElTrato from '../components/home/ElTrato.astro';
+import Trabajos from '../components/home/Trabajos.astro';
+import QueIncluye from '../components/home/QueIncluye.astro';
+import PreciosResumen from '../components/home/PreciosResumen.astro';
+import Faq from '../components/home/Faq.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import { MOSTRAR_TRABAJOS } from '../lib/site';
+---
+
+<Layout
+  title="AMB Digital — Webs para pymes y autónomos"
+  description="Primero te hago la web, luego decides. Sin anticipo ni permanencia. Webs para pymes y autónomos en Cataluña, listas en 7-10 días."
+  path="/"
+  includeLocalBusinessSchema
+>
+  <main>
+    <Hero />
+    <ElTrato />
+    {MOSTRAR_TRABAJOS && <Trabajos />}
+    <QueIncluye />
+    <PreciosResumen />
+    <Faq />
+  </main>
+  <CtaFinal />
+</Layout>

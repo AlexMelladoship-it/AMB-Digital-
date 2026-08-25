@@ -1,0 +1,65 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { WHATSAPP_LINK } from '../../lib/site';
+---
+
+<Layout
+  title="Mensaje enviado — AMB Digital"
+  description="Gracias por escribirme. Te contesto en menos de 24 horas."
+  path="/contacto/gracias"
+>
+  <main>
+    <section class="gracias">
+      <div class="wrap box">
+        <h1>Gracias, ya lo tengo.</h1>
+        <p>Te escribo en menos de 24 horas. Si tienes prisa, escríbeme directamente por WhatsApp.</p>
+        <a href={WHATSAPP_LINK} target="_blank" rel="noopener" class="btn">Escríbeme por WhatsApp →</a>
+        <a href="/" class="link-home">Volver al inicio</a>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .gracias {
+    padding: 140px 28px 160px;
+  }
+  .box {
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    color: #fff;
+  }
+  p {
+    margin: 18px 0 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text-body);
+  }
+  .btn {
+    margin-top: 30px;
+    display: inline-flex;
+    padding: 16px 28px;
+    border-radius: 12px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 15.5px;
+    font-weight: 700;
+  }
+  .btn:hover {
+    background: var(--blue-hover);
+    color: #fff;
+  }
+  .link-home {
+    display: block;
+    margin-top: 22px;
+    font-size: 14.5px;
+    color: var(--text-dim);
+  }
+</style>

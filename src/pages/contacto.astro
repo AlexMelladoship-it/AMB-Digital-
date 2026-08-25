@@ -1,0 +1,272 @@
+---
+import Layout from '../layouts/Layout.astro';
+import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
+import { WHATSAPP_LINK, WHATSAPP_DISPLAY, EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_LINK, SCHEDULE } from '../lib/site';
+---
+
+<Layout
+  title="Contacto — AMB Digital"
+  description="Escríbeme por WhatsApp y te contesto el mismo día, o déjame tus datos y te escribo yo en menos de 24 horas."
+  path="/contacto"
+>
+  <main>
+    <section class="contacto">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="wrap grid">
+        <div class="info-col">
+          <div class="eyebrow" style="color:#7FA6F2">Contacto</div>
+          <h1>Cuéntame qué tienes en mente.</h1>
+          <p class="lead">
+            Escríbeme por WhatsApp y te contesto el mismo día. Sin llamadas de venta ni presupuestos de tres páginas: te digo lo que costaría y ya está.
+          </p>
+          <a href={WHATSAPP_LINK} target="_blank" rel="noopener" class="btn-whatsapp">
+            <WhatsAppIcon size={19} color="#fff" />
+            {WHATSAPP_DISPLAY}
+          </a>
+
+          <div class="details">
+            <div class="detail-row">
+              <span class="detail-label">Correo</span>
+              <a href={`mailto:${EMAIL}`} class="detail-value">{EMAIL}</a>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Instagram</span>
+              <a href={INSTAGRAM_LINK} target="_blank" rel="noopener" class="detail-value">{INSTAGRAM_HANDLE}</a>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Horario</span>
+              <span class="detail-value detail-static">{SCHEDULE}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h2>O déjame tus datos</h2>
+          <p class="form-sub">Te escribo yo en menos de 24 horas.</p>
+
+          <form
+            name="contacto"
+            method="POST"
+            data-netlify="true"
+            data-netlify-honeypot="empresa-web"
+            action="/contacto/gracias"
+            class="form"
+          >
+            <input type="hidden" name="form-name" value="contacto" />
+            <p class="honeypot">
+              <label>No rellenes este campo si eres humano: <input name="empresa-web" /></label>
+            </p>
+
+            <label class="field">
+              <span class="field-label">Nombre</span>
+              <input type="text" name="nombre" placeholder="Cómo te llamas" required />
+            </label>
+            <label class="field">
+              <span class="field-label">Teléfono</span>
+              <input
+                type="tel"
+                name="telefono"
+                placeholder="600 000 000"
+                required
+                pattern="^(?:\+34|0034|34)?[ -]?[6789]\d{2}[ -]?\d{3}[ -]?\d{3}$"
+                title="Introduce un teléfono español válido, por ejemplo 600 000 000"
+              />
+            </label>
+            <label class="field">
+              <span class="field-label">A qué te dedicas</span>
+              <input type="text" name="dedicacion" placeholder="Fontanería, peluquería, reformas..." />
+            </label>
+            <label class="field">
+              <span class="field-label">Qué necesitas</span>
+              <textarea
+                name="mensaje"
+                rows="4"
+                placeholder="No tengo web y quiero que me encuentren en Google..."
+              ></textarea>
+            </label>
+
+            <label class="consent">
+              <input type="checkbox" name="consentimiento" required />
+              <span
+                >He leído y acepto la <a href="/privacidad">política de privacidad</a>. Mis datos se usan solo para contestarte.</span
+              >
+            </label>
+
+            <button type="submit" class="submit">Enviar</button>
+            <p class="disclaimer">Tus datos solo se usan para contestarte. Nada de listas de correo.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .contacto {
+    position: relative;
+    padding: 96px 28px 110px;
+    overflow: hidden;
+  }
+  .glow {
+    position: absolute;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 900px;
+    height: 520px;
+    background: radial-gradient(ellipse at center, rgba(77, 127, 232, 0.26), transparent 62%);
+    pointer-events: none;
+  }
+  .grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 56px;
+    align-items: start;
+  }
+  h1 {
+    margin: 18px 0 0;
+    font-size: clamp(38px, 5.6vw, 66px);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    font-weight: 900;
+    color: #fff;
+    max-width: 13ch;
+    text-wrap: balance;
+  }
+  .lead {
+    margin: 24px 0 0;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text-body);
+    max-width: 44ch;
+    text-wrap: pretty;
+  }
+  .btn-whatsapp {
+    margin-top: 34px;
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    padding: 18px 30px;
+    border-radius: 12px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 16.5px;
+    font-weight: 700;
+    box-shadow: 0 14px 34px -12px rgba(77, 127, 232, 0.9);
+    transition: background 150ms ease-out;
+  }
+  .btn-whatsapp:hover {
+    background: var(--blue-hover);
+    color: #fff;
+  }
+  .details {
+    margin-top: 42px;
+    display: grid;
+    gap: 20px;
+    max-width: 420px;
+  }
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.11);
+  }
+  .detail-label {
+    font-size: 14.5px;
+    color: var(--text-dim);
+  }
+  .detail-value {
+    font-size: 15.5px;
+    font-weight: 600;
+  }
+  .detail-static {
+    color: #e4ebf7;
+  }
+
+  .form-card {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 22px;
+    padding: clamp(28px, 3.4vw, 40px);
+    background: var(--panel);
+  }
+  .form-card h2 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+  .form-sub {
+    margin: 0 0 28px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+  .form {
+    display: grid;
+    gap: 16px;
+  }
+  .honeypot {
+    position: absolute;
+    left: -5000px;
+  }
+  .field {
+    display: grid;
+    gap: 8px;
+  }
+  .field-label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #a9b8d0;
+  }
+  .field input,
+  .field textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 11px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    color: #fff;
+    font-size: 15.5px;
+    font-family: 'Archivo', sans-serif;
+    outline: none;
+  }
+  .field textarea {
+    resize: vertical;
+  }
+  .consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+  .consent input {
+    margin-top: 3px;
+  }
+  .submit {
+    margin-top: 6px;
+    padding: 16px;
+    border-radius: 11px;
+    border: none;
+    background: var(--blue);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Archivo', sans-serif;
+    cursor: pointer;
+    transition: background 150ms ease-out;
+  }
+  .submit:hover {
+    background: var(--blue-hover);
+  }
+  .disclaimer {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--text-faint);
+  }
+</style>
